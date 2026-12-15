@@ -9,7 +9,6 @@ CREATE PROCEDURE `sp_tambah_penjualan`(
     IN p_jumlah INT
 )
 -- IN = menerima input berupa ID user, ID margin, ID barang, dan jumlah.
-
 BEGIN
 -- Awal kumpulan query SP.
 
@@ -33,7 +32,6 @@ BEGIN
 
     START TRANSACTION;
     -- Memulai transaksi.
-
     -- Validasi jumlah, barang, dan margin dilakukan di aplikasi.
     SELECT COUNT(*) INTO v_jumlah_data
     FROM barang

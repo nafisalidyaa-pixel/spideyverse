@@ -56,7 +56,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
         $itemsCsv .= ($itemsCsv === '' ? '' : ',') . $idbarang . ',' . $jumlah;
         $diminta[$idbarang] = ($diminta[$idbarang] ?? 0) + $jumlah;
     }
-
+                                                                            
     // Kalau nggak ada satu pun barang valid, gagal.
     if ($itemsCsv === '') {
         $errors[] = 'Minimal satu barang harus diisi.';

@@ -44,7 +44,6 @@ DELIMITER ;;
 CREATE TRIGGER `trg_penjualan_validasi_stok` BEFORE INSERT ON `detail_penjualan` FOR EACH ROW
 BEGIN
     DECLARE v_stock INT DEFAULT 0;
-
     -- Hitung stok tersedia, disimpan di variabel sesi.
     -- Validasi jumlah & stok dilakukan di aplikasi (penjualan_tambah.php).
     SELECT COALESCE(SUM(masuk - keluar), 0)
@@ -76,7 +75,6 @@ BEGIN
         idtransaksi,
         idbarang
     )
-    -- dimasukin dengan urutan yang sesuai
     VALUES
     (
         'K',
@@ -105,8 +103,6 @@ BEGIN
     -- simpan
     FROM detail_penerimaan
     WHERE iddetail_penerimaan = NEW.iddetail_penerimaan;
-    -- cari penerimaan yg sesuai returnya
-
 -- hitung total dari penerimaan
     SELECT COALESCE(SUM(jumlah), 0)
     INTO v_total_retur
@@ -127,7 +123,6 @@ BEGIN
         idtransaksi,
         idbarang
     )
-    -- isi urut 
     VALUES
     (
         'R',
